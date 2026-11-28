@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational student dropout risk estimation demo.">
+  <title>Student Dropout Risk Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">STUDENT SUCCESS · ML DEMO</p>
+      <h1>Student dropout risk estimator</h1>
+      <p>Enter academic progress and engagement details to estimate a dropout probability using the supplied dataset.</p>
+    </header>
+
+    <form id="studentForm" novalidate>
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MODEL INPUTS</p><h2>Student details</h2></div>
+          <span class="input-count">8 fields</span>
+        </div>
+        <div id="formFields" class="field-grid"></div>
+        <p class="hint">Enter values on the same scales as the dataset. Percentages should be between 0 and 100.</p>
+      </section>
+      <button id="submitBtn" type="submit">Estimate dropout risk</button>
+    </form>
+
+    <p id="errorText" class="error hidden" role="alert"></p>
+
+    <section id="result" class="panel result hidden" aria-live="polite">
+      <div class="result-heading"><div><p class="eyebrow">MODEL ESTIMATE</p><h2>Dropout probability</h2></div><span id="riskBand" class="risk-band">—</span></div>
+      <div class="probability-row"><strong id="probabilityText">0.0%</strong><span>estimated probability</span></div>
+      <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+      <p id="resultMessage" class="result-message"></p>
+      <p id="resultNote" class="note"></p>
+    </section>
+
+    <footer>Educational demonstration only. Do not use this model to make decisions about individual students.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

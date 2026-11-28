@@ -1,0 +1,38 @@
+{
+  "best_model": "Logistic Regression",
+  "scikit_learn_version": "1.6.1",
+  "input_fields": [
+    "gpa_semester_1",
+    "gpa_semester_2",
+    "units_passed",
+    "units_failed",
+    "attendance_rate",
+    "assignments_submitted_rate",
+    "missed_deadlines",
+    "library_visits_per_month"
+  ],
+  "test_scores": {
+    "accuracy": 0.81575,
+    "precision": 0.7519480519480519,
+    "recall": 0.6331823152632401,
+    "f1": 0.6874734967347977,
+    "roc_auc": 0.8779789341642114,
+    "brier_score": 0.12795299934065682,
+    "cv_roc_auc": 0.8765828130585719
+  },
+  "confusion_matrix": [
+    [
+      12262,
+      1337
+    ],
+    [
+      2348,
+      4053
+    ]
+  ],
+  "test_rows": 20000,
+  "dataset_rows": 100000,
+  "dropout_prevalence": 0.32004,
+  "threshold": 0.5,
+  "target_definition": "dropout=1 means Yes; dropout=0 means No"
+}
