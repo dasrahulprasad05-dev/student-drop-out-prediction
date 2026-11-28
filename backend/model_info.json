@@ -32,6 +32,8 @@
   ],
   "test_rows": 20000,
   "dataset_rows": 100000,
+  "reported_metrics_train_rows": 80000,
+  "deployment_training_rows": 100000,
   "dropout_prevalence": 0.32004,
   "threshold": 0.5,
   "target_definition": "dropout=1 means Yes; dropout=0 means No"

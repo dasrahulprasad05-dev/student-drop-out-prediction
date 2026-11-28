@@ -72,7 +72,12 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "The prediction request failed.");
+    if (!response.ok) {
+      const detail = Array.isArray(data.detail)
+        ? data.detail.map((item) => `${item.loc?.at(-1) ?? "input"}: ${item.msg}`).join("; ")
+        : typeof data.detail === "string" ? data.detail : "The prediction request failed.";
+      throw new Error(detail);
+    }
     const percent = Number(data.dropout_probability) * 100;
     document.getElementById("probabilityText").textContent = `${percent.toFixed(1)}%`;
     document.getElementById("riskBand").textContent = data.risk_band;

@@ -2,12 +2,13 @@
 
 import json
 import logging
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from features import INPUT_FIELDS
 from predictor import package, predict_dropout
@@ -22,7 +23,19 @@ app = FastAPI(
     description="An educational demo estimating dropout probability from academic progress and engagement inputs.",
     version="1.0.0",
 )
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "ALLOWED_ORIGINS",
+            "http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:5500,http://localhost:5500",
+        ).split(",")
+        if origin.strip()
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class Student(BaseModel):
@@ -34,6 +47,12 @@ class Student(BaseModel):
     assignments_submitted_rate: float = Field(ge=0, le=100, allow_inf_nan=False)
     missed_deadlines: int = Field(ge=0, le=20)
     library_visits_per_month: int = Field(ge=0, le=30)
+
+    @model_validator(mode="after")
+    def passed_and_failed_units_are_consistent(self):
+        if self.units_passed + self.units_failed > 24:
+            raise ValueError("Units passed plus units failed cannot exceed 24.")
+        return self
 
     model_config = {
         "json_schema_extra": {

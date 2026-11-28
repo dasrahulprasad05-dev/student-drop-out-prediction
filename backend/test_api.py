@@ -42,3 +42,8 @@ def test_invalid_ranges_and_missing_fields_are_rejected():
     assert client.post("/predict", json={**SAMPLE, "gpa_semester_1": 4.5}).status_code == 422
     incomplete = {key: value for key, value in SAMPLE.items() if key != "attendance_rate"}
     assert client.post("/predict", json=incomplete).status_code == 422
+
+
+def test_passed_and_failed_units_cannot_exceed_dataset_limit():
+    impossible = {**SAMPLE, "units_passed": 24, "units_failed": 17}
+    assert client.post("/predict", json=impossible).status_code == 422

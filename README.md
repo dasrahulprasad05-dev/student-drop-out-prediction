@@ -1,10 +1,10 @@
 # Student Dropout Risk Estimator
 
-A full-stack educational demo that estimates dropout probability from academic progress and engagement data. It contains a FastAPI backend, a small browser frontend, the supplied CSV, a model training script, and a notebook.
+A full-stack educational demo that estimates dropout probability from academic progress and engagement data. It contains a FastAPI backend, a small browser frontend, a trained model, a model training script, and a notebook.
 
 ## Dataset review
 
-The supplied `student_dropout_risk_2026.csv` has 100,000 rows and 34 columns, with no missing or duplicate records. Its target is `dropout` (`0` = No, `1` = Yes); the observed positive rate is 32.0%. The data also has a `stress_level` field, but this project predicts the explicit `dropout` target.
+The supplied `student_dropout_risk_2026.csv` has 100,000 rows and 34 columns, with no missing or duplicate records. Its target is `dropout` (`0` = No, `1` = Yes); the observed positive rate is 32.0%. The data also has a `stress_level` field, but this project predicts the explicit `dropout` target. The CSV is excluded from this public repository because it contains a person identifier and demographic fields; the model artifact is included, so the app runs without the CSV.
 
 The model uses eight academic progress and engagement fields: semester 1 and 2 GPA, course units passed and failed, attendance rate, assignments submitted rate, missed deadlines, and library visits per month. It excludes `person_id`, demographic characteristics, and sensitive attributes from model inputs.
 
@@ -21,7 +21,7 @@ backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 backend\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --reload
 ```
 
-Keep the terminal running, then open <http://127.0.0.1:8000/app/> to use the frontend or <http://127.0.0.1:8000/docs> to try the API. Stop the server with Ctrl+C.
+Keep the terminal running, then open <http://127.0.0.1:8000/app/> to use the frontend or <http://127.0.0.1:8000/docs> to try the API. Stop the server with Ctrl+C. CORS allows local development origins by default; set `ALLOWED_ORIGINS` to a comma-separated list of trusted origins for a deployment.
 
 The trained model is included, so you can use the app without retraining.
 
@@ -31,7 +31,9 @@ The trained model is included, so you can use the app without retraining.
 backend\.venv\Scripts\python.exe backend\train_model.py --data data\student_dropout_risk_2026.csv
 ```
 
-Training compares Logistic Regression, Random Forest, and Histogram Gradient Boosting with stratified five-fold cross-validation. It selects by mean CV ROC-AUC, calibrates the chosen model using training folds, and evaluates once on a stratified 20% held-out set. Preprocessing and fitting do not use the held-out rows.
+The CSV is not in this repository. Put an authorized local copy at `data/student_dropout_risk_2026.csv` or pass its path to `--data` before retraining.
+
+Training compares Logistic Regression, Random Forest, and Histogram Gradient Boosting with stratified five-fold cross-validation. It selects by mean CV ROC-AUC, calibrates the chosen model using training folds, and evaluates once on a stratified 20% held-out set. Reported metrics come from the 80% training split; the deployed model is refit on all 100,000 rows. Preprocessing and fitting for the reported test metrics do not use the held-out rows.
 
 ## Tests
 
